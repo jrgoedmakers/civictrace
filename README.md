@@ -4,11 +4,19 @@ An offline decision explorer for public accountability. Open [docs/index.html](d
 
 ## U.S. House records
 
-Search by surname or Bioguide ID and select a representative to compare five recorded votes. State and party filters reflect the selected vote. For members absent from that record, the most recent available affiliation in the sample is displayed. “No entry” is separate from “Not Voting”. Yes combines Aye and Yea, and No combines No and Nay. Individual entries preserve the Clerk’s wording.
+Search by surname or Bioguide ID and select a representative to compare ten recent votes and five historical votes. State and party filters reflect the selected vote. For members absent from that record, the most recent available affiliation in the sample is displayed. “No entry” is separate from “Not Voting”. Yes combines Aye and Yea, and No combines No and Nay. Individual entries preserve the Clerk’s wording.
 
-This fixed, illustrative selection covers 2025 House decisions on [S. 5](https://clerk.house.gov/Votes/202523), [H.R. 1 passage](https://clerk.house.gov/Votes/2025145), [H.R. 1 Senate amendment concurrence](https://clerk.house.gov/Votes/2025190), [H.R. 3633](https://clerk.house.gov/Votes/2025199) and [H.R. 4405](https://clerk.house.gov/Votes/2025289). It does not represent a complete voting record or measure promise fulfillment.
+The five fixed examples cover 2025 House decisions on [S. 5](https://clerk.house.gov/Votes/202523), [H.R. 1 passage](https://clerk.house.gov/Votes/2025145), [H.R. 1 Senate amendment concurrence](https://clerk.house.gov/Votes/2025190), [H.R. 3633](https://clerk.house.gov/Votes/2025199) and [H.R. 4405](https://clerk.house.gov/Votes/2025289). It does not represent a complete voting record or measure promise fulfillment.
 
-The source XML files in sources/ are snapshots from the Office of the Clerk. Each vote links to its original XML and public record. The JSON download maps Bioguide IDs to [name, party, state, vote]. Counts follow [yes, no, present, not voting]. To update, replace the relevant XML from the linked source and rebuild. house.py validates the year, Congress, roll number, unique member IDs and all four totals before publishing. Report corrections with the roll number, member ID and official reference.
+The five original XML files in sources/ are snapshots from the Office of the Clerk. Each vote links to its original XML and public record. The JSON download maps Bioguide IDs to [name, party, state, vote]. Counts follow [yes, no, present, not voting]. To update, replace the relevant XML from the linked source and rebuild. house.py validates the year, Congress, roll number, unique member IDs and all four totals before publishing. Report corrections with the roll number, member ID and official reference.
+
+## Daily refresh
+
+The publisher runs a user systemd timer at 07:15 local time with catch-up on login. It needs the computer online, an active user manager, working GitHub CLI authorization, and a clean, synchronized main checkout. Two retries follow failures at 30-minute intervals. Inspect with `systemctl --user status civictrace.timer` and `journalctl --user -u civictrace.service`. Run now with `systemctl --user start civictrace.service`. Pause with `systemctl --user disable --now civictrace.timer`. Timer files are in schedule/ and assume ~/Work/civictrace.
+
+Every run reads the [Clerk index](https://clerk.house.gov/Votes/MemberVotes) and rechecks the ten latest individual XML records, including revisions. recent.json stores the rolling snapshot and last successful UTC check date. Older daily snapshots are available in Git history. This is a sample, not a complete archive. A new date updates the visible check even when no votes were held. The updater stops on invalid totals, nonstandard ballots, stale index or failed tests. The last published version stays available. A successful push triggers GitHub Pages.
+
+To refresh locally without publishing run `python3 -B update.py`, `python3 -B test_update.py`, then build and test below. The scheduled job publishes only recent.json and docs/index.html.
 
 ## Try the separate fictional demo
 
@@ -29,7 +37,7 @@ Starting with an empty previous hash, encode each array
 
 ## Scope and contributions
 
-The demo uses invented excerpts. Before accepting real promise histories, add durable primary-source links, archive snapshots, jurisdiction and document IDs, signed edition manifests, explicit vote dispositions, independent review and a public correction history. Keep allegations and causal interpretations out of factual event rows. A hearing preceding a vote cannot establish its effect. No automatic updates, automated political judgments, forecasts or public submissions are enabled.
+The demo uses invented excerpts. Before accepting real promise histories, add durable primary-source links, archive snapshots, jurisdiction and document IDs, signed edition manifests, explicit vote dispositions, independent review and a public correction history. Keep allegations and causal interpretations out of factual event rows. A hearing preceding a vote cannot establish its effect. No automated political judgments, forecasts or public submissions are enabled.
 
 For contributions, open a pull request with a fictional fixture, expected result and passing tests. Do not include personal data or secrets.
 

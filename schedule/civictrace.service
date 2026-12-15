@@ -1,0 +1,15 @@
+[Unit]
+Description=Validate and publish CivicTrace House records
+StartLimitIntervalSec=3h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Work/civictrace
+Environment=PATH=%h/.local/lib/civictrace:/usr/local/bin:/usr/bin
+Environment=LC_ALL=C
+ExecStart=/usr/bin/bash schedule/daily.sh
+TimeoutStartSec=12min
+PrivateTmp=yes
+Restart=on-failure
+RestartSec=30min

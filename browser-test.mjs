@@ -30,8 +30,8 @@ const navigate=async action=>{
  action()
  await changed
 }
-insist(!$('house').hidden && $('demo').hidden && $('people').children.length===437,'default register')
-await navigate(()=>document.querySelector('[data-roll="190"]').click())
+insist(!$('house').hidden && $('demo').hidden && $('people').children.length===Object.keys(entries).length && rolls.length===15 && $('checked').textContent.includes(checked),'default register')
+await navigate(()=>document.querySelector('[data-roll="2025190"]').click())
 insist($('roll').textContent.includes('Yes 218') && $('roll').textContent.includes('No 214'),'totals')
 $('surname').value='Ocasio Cortez'
 $('state').value='NY'
@@ -39,7 +39,7 @@ $('party').value='D'
 $('surname').oninput()
 insist($('people').children.length===1 && $('people').firstChild.dataset.id==='O000172','search')
 await navigate(()=>$('people').firstChild.click())
-insist($('profile').querySelectorAll('.history').length===5 && $('profile').querySelectorAll('.history a')[2].href==='https://clerk.house.gov/Votes/2025190','history')
+insist($('profile').querySelectorAll('.history').length===rolls.length && Array.from($('profile').querySelectorAll('.history a')).some(a=>a.href==='https://clerk.house.gov/Votes/2025190'),'history')
 await navigate(()=>location.hash='demo')
 insist($('house').hidden && !$('demo').hidden,'demo')
 const check=async obj=>{

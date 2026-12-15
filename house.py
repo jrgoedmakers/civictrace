@@ -4,11 +4,11 @@ from collections import Counter
 import json, xml.etree.ElementTree as ET
 from datetime import datetime
 
-def parse(n):
-    root = ET.parse(Path(__file__).parent / f'sources/{n:03}.xml')
+def parse(n,year=2025,data=None):
+    root = ET.fromstring(data) if data is not None else ET.parse(Path(__file__).parent / f'sources/{n:03}.xml')
     meta = root.find('vote-metadata')
     date = datetime.strptime(meta.findtext('action-date'),'%d-%b-%Y')
-    if date.year != 2025 or int(meta.findtext('rollcall-num')) != n or meta.findtext('congress') != '119':
+    if date.year != year or int(meta.findtext('rollcall-num')) != n or int(meta.findtext('congress')) != (year-1789)//2+1:
         raise ValueError(f'Wrong roll call {n}')
     members = {}
     counts = Counter()
@@ -23,10 +23,14 @@ def parse(n):
     for key in ['yea','nay','present','not-voting']:
         if counts[key] != int(meta.findtext(f'vote-totals/totals-by-vote/{key}-total')):
             raise ValueError(f'Incorrect {key} tally for {n}')
-    return dict(n=n,date=date.isoformat(),bill=meta.findtext('legis-num'),title=meta.findtext('vote-desc'),
+    if not members or not meta.findtext('vote-result') or not meta.findtext('vote-question'):
+        raise ValueError('Incomplete roll call')
+    return dict(n=n,key=str(year)+str(n),date=date.isoformat(),bill=meta.findtext('legis-num') or 'House',title=meta.findtext('vote-desc') or meta.findtext('amendment-author') or 'Roll call '+str(n),
                 question=meta.findtext('vote-question'),result=meta.findtext('vote-result'),members=members,
                 counts=[counts[k] for k in ['yea','nay','present','not-voting']],
-                source=f'https://clerk.house.gov/Votes/2025{n}',xml=f'https://clerk.house.gov/evs/2025/roll{n:03}.xml')
+                source=f'https://clerk.house.gov/Votes/{year}{n}',xml=f'https://clerk.house.gov/evs/{year}/roll{n:03}.xml')
 
 if __name__ == '__main__':
-    print(json.dumps([parse(n) for n in (289,199,190,145,23)],separators=(',',':')))
+    feed=json.loads(Path('recent.json').read_text())
+    feed['votes'] += [parse(n) for n in (289,199,190,145,23)]
+    print(json.dumps(feed,separators=(',',':')))

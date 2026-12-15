@@ -18,12 +18,13 @@
 #house .history{margin:12px 0;padding-top:12px;border-top:1px solid #d5dfd6}
 nav a{color:white;margin-left:12px}
 @media(max-width:760px){#house .grid,#house .filters{grid-template-columns:1fr}#choices{display:flex;overflow:auto;gap:8px}#choices button{min-width:190px;font-size:14px}#house .member{font-size:14px;padding:12px 4px}}
+@media(min-width:761px){#choices{max-height:75vh;overflow:auto}}
 </style>
 <section class="wrap" id="house">
-<div class="grid"><aside><small>119th Congress · 2025</small>
-<div id="choices"></div>
-<p>Five selected House votes from the Office of the Clerk. This historical sample covers only the questions listed here.</p>
-<button id="allData">Download all five votes ↓</button></aside>
+<div class="grid"><aside><small>Recent House votes</small>
+<p id="checked"></p>
+<p>Daily check of the <a href="https://clerk.house.gov/Votes/MemberVotes">House Clerk’s index</a>. Ten recent votes plus five 2025 examples.</p>
+<button id="allData">Download votes ↓</button><div id="choices"></div></aside>
 <div><div id="roll"></div>
 <div class="filters">
 <label>Representative<input type="search" id="surname" placeholder="Surname or Bioguide ID"></label>
