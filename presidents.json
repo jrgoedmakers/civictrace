@@ -1,0 +1,676 @@
+{
+  "2028": {
+    "source": "https://www.fec.gov/files/bulk-downloads/2026/cn26.zip",
+    "cycle": 2026,
+    "checked": "2026-12-15",
+    "rows": [
+      {
+        "id": "P80009947",
+        "name": "ARECHIGA, JACQUELINE RENEE",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40012015",
+        "name": "AYYADURAI, SHIVA DR.",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P80000268",
+        "name": "CARTER, WILLIE FELIX",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P80010226",
+        "name": "CLIFTON, TODD NEAL",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40021222",
+        "name": "EUZARRAGA, PIERRE",
+        "party": "UNK",
+        "status": "C"
+      },
+      {
+        "id": "P80009384",
+        "name": "GREANEY, DANIEL JOHN",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P80009822",
+        "name": "HELLRIGEL, ROBERT MICHAEL",
+        "party": "UN",
+        "status": "C"
+      },
+      {
+        "id": "P80009285",
+        "name": "JAGER, PHYLLIS",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P00013524",
+        "name": "JORGENSEN, JO DR.",
+        "party": "LIB",
+        "status": "C"
+      },
+      {
+        "id": "P00007823",
+        "name": "LEE, HUHNKIE",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40021107",
+        "name": "RAND, RACHEL LYDIA MS",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P80008345",
+        "name": "SARE, DIANE",
+        "party": "UN",
+        "status": "C"
+      },
+      {
+        "id": "P80008386",
+        "name": "TRAINOR, JAMES",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P00010033",
+        "name": "VILLARI, TIMOTHY",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P80008121",
+        "name": "WILLIAMS, LANCE A. DR.",
+        "party": "IND",
+        "status": "C"
+      }
+    ]
+  },
+  "2024": {
+    "source": "https://www.fec.gov/files/bulk-downloads/2024/cn24.zip",
+    "cycle": 2024,
+    "checked": "2026-12-15",
+    "rows": [
+      {
+        "id": "P60005121",
+        "name": "ALLEN-REESE, POGO MOCHELLO MR",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40012015",
+        "name": "AYYADURAI, SHIVA DR.",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40015042",
+        "name": "BALLAY, CHARLES DR.",
+        "party": "LIB",
+        "status": "C"
+      },
+      {
+        "id": "P80000722",
+        "name": "BIDEN, JOSEPH R JR",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P40011868",
+        "name": "BINKLEY, RYAN",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40009409",
+        "name": "BOERNER, ERIC JON",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40020430",
+        "name": "BOWMAN, JAY",
+        "party": "NNE",
+        "status": "C"
+      },
+      {
+        "id": "P00014357",
+        "name": "BUCHSER-LOCHOCKI, SUSAN",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40013716",
+        "name": "BUKOVINAC, TERRISA LIN",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P40013518",
+        "name": "BURGUM, DOUG",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40019028",
+        "name": "BUSS, JOHNNY HATTEN",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40010621",
+        "name": "CAMILLERI, CHARLES WILLIAM",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P40008849",
+        "name": "CARTER, GREGORY MARCUS MR",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P80000268",
+        "name": "CARTER, WILLIE FELIX",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P40007312",
+        "name": "CASTRO, JOHN ANTHONY",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40014086",
+        "name": "CATANESE, PAUL",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P60008521",
+        "name": "CHRISTIE, CHRIS",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40010373",
+        "name": "CLAPP, WALTER DOUGLAS",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40016412",
+        "name": "CLEMENT, CHRISTINA LOREN REV DR LLC",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40012676",
+        "name": "COHEN, HOWARD RUSSELL",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40015406",
+        "name": "DE LA CRUZ, CLAUDIA",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40013039",
+        "name": "DESANTIS, RON",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40012734",
+        "name": "DRAKE, PHILLIP JOSEPH",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40012593",
+        "name": "ELDER, LARRY",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40021222",
+        "name": "EUZARRAGA, PIERRE ANDRE MR.",
+        "party": "UNK",
+        "status": "C"
+      },
+      {
+        "id": "P40020505",
+        "name": "FIORI, RACHEL",
+        "party": "W",
+        "status": "C"
+      },
+      {
+        "id": "P40005993",
+        "name": "FLOYD, MICHAEL",
+        "party": "OTH",
+        "status": "C"
+      },
+      {
+        "id": "P60005303",
+        "name": "FOX, CHERUNDA LYNN",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40015216",
+        "name": "GARDNER, DAVE",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40013351",
+        "name": "GARRITY, CHRISTOPHER",
+        "party": "NNE",
+        "status": "C"
+      },
+      {
+        "id": "P40010977",
+        "name": "HALEY, NIKKI",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P00009423",
+        "name": "HARRIS, KAMALA",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P00012211",
+        "name": "HAWKINS, HOWIE",
+        "party": "OTH",
+        "status": "C"
+      },
+      {
+        "id": "P00014175",
+        "name": "HORNBERGER, JACOB GEORGE MR.",
+        "party": "LIB",
+        "status": "C"
+      },
+      {
+        "id": "P40008765",
+        "name": "HUDSON, ANTHONY JASON",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40014011",
+        "name": "HURD, WILLIAM",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40011850",
+        "name": "HUTCHINSON, W. ASA",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P80002975",
+        "name": "IMPERATO, DANIEL J",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40013922",
+        "name": "IRVING, SHONDRA Y",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40014391",
+        "name": "JACKSON, E.W.",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40012445",
+        "name": "JACOBS, KEITH S",
+        "party": "NPA",
+        "status": "C"
+      },
+      {
+        "id": "P40016073",
+        "name": "JOHNSON, CONSTANCE L",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P40010928",
+        "name": "JOHNSON, PERRY",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40010290",
+        "name": "JONES, BRITTANY NICHOLE",
+        "party": "UN",
+        "status": "C"
+      },
+      {
+        "id": "P40011793",
+        "name": "KENNEDY, ROBERT, F. JR., SHANAHAN, NICOLE",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40011645",
+        "name": "KJORNES, DONALD",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40010746",
+        "name": "LAFFEY, STEVE",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40010647",
+        "name": "LANG, TRAVIS KEITH",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P00007823",
+        "name": "LEE, HUHNKIE",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40021818",
+        "name": "LESPERANCE, ALICIA MARIE",
+        "party": "W",
+        "status": "C"
+      },
+      {
+        "id": "P60018249",
+        "name": "MALDONADO, JOSEPH A",
+        "party": "UNA",
+        "status": "C"
+      },
+      {
+        "id": "P40005936",
+        "name": "MAPSTEAD, LARS DAMIAN 8319014600",
+        "party": "LIB",
+        "status": "C"
+      },
+      {
+        "id": "P40007296",
+        "name": "MERCER, LEE",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P40011983",
+        "name": "OLIVER, CHASE RUSSELL",
+        "party": "LIB",
+        "status": "C"
+      },
+      {
+        "id": "P40016024",
+        "name": "PALMER, JASON MICHAEL MR.",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P40010951",
+        "name": "PAYNE, ANGELINE L MRS.",
+        "party": "OTH",
+        "status": "C"
+      },
+      {
+        "id": "P40013435",
+        "name": "PENCE, MIKE",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40010514",
+        "name": "PEREZ-SERRATO, ARMANDO",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P40016131",
+        "name": "PHILLIPS, DEAN",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P00013045",
+        "name": "POPE SR, WAYNE ANTHONY",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P00008946",
+        "name": "POWERS, CHRISTIN NOEL MS.",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P40014755",
+        "name": "PRINCE, JOHN ALLEN",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40004459",
+        "name": "PULLIAM, ALANDER LEE JR",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40011082",
+        "name": "RAMASWAMY, VIVEK",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40019556",
+        "name": "RANDAZZO, VINNY",
+        "party": "UN",
+        "status": "C"
+      },
+      {
+        "id": "P40015109",
+        "name": "RECTENWALD, MICHAEL D DR.",
+        "party": "LIB",
+        "status": "C"
+      },
+      {
+        "id": "P40010324",
+        "name": "ROBERTS, ROLLAN II",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40020141",
+        "name": "SADLER, KALEB MICHEAL",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40016198",
+        "name": "SANFORD, HARLAN MARK",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40012155",
+        "name": "SCOTT, TIMOTHY E.",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40006983",
+        "name": "SHERMAN, JASMINE",
+        "party": "GRE",
+        "status": "C"
+      },
+      {
+        "id": "P40014607",
+        "name": "SINGH, HIRSH",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40014540",
+        "name": "SMITH, JOSHUA D.",
+        "party": "LIB",
+        "status": "C"
+      },
+      {
+        "id": "P40013724",
+        "name": "SONSKI, PETER",
+        "party": "OTH",
+        "status": "C"
+      },
+      {
+        "id": "P40009144",
+        "name": "STAPLETON, COREY",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40007882",
+        "name": "STASEVICH, JON EDWARD",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P20003984",
+        "name": "STEIN, JILL",
+        "party": "GRE",
+        "status": "C"
+      },
+      {
+        "id": "P40016362",
+        "name": "STODDEN, WILLIAM P. DR.",
+        "party": "SOC",
+        "status": "C"
+      },
+      {
+        "id": "P40015992",
+        "name": "STUCKENBERG, DAVID JAMES",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40013765",
+        "name": "SUAREZ, FRANCIS X.",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40019598",
+        "name": "TANNIRU, JOSEPH KISHORE",
+        "party": "SEP",
+        "status": "C"
+      },
+      {
+        "id": "P40007734",
+        "name": "TER MAAT, MICHAEL",
+        "party": "LIB",
+        "status": "C"
+      },
+      {
+        "id": "P40019218",
+        "name": "TERRY, RANDAL ALLAN MR.",
+        "party": "UN",
+        "status": "C"
+      },
+      {
+        "id": "P40005928",
+        "name": "TORRES, JESUS MR.",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P00010876",
+        "name": "TRAHAN, CHANCE BRADFORD MR",
+        "party": "NON",
+        "status": "C"
+      },
+      {
+        "id": "P80001571",
+        "name": "TRUMP, DONALD J.",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P40015752",
+        "name": "UYGUR, CENK",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P00010033",
+        "name": "VILLARI, TIMOTHY MICHAEL MR.",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P00015925",
+        "name": "WALTON, GREG",
+        "party": "REP",
+        "status": "C"
+      },
+      {
+        "id": "P00007641",
+        "name": "WELLS, ROBERT",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P40013708",
+        "name": "WEST, CORNEL",
+        "party": "IND",
+        "status": "C"
+      },
+      {
+        "id": "P00009910",
+        "name": "WILLIAMSON, MARIANNE",
+        "party": "DEM",
+        "status": "C"
+      },
+      {
+        "id": "P40015851",
+        "name": "ZAVALA, JORGE MR.",
+        "party": "GRE",
+        "status": "C"
+      },
+      {
+        "id": "P40010704",
+        "name": "ZILBERBERG, BARAK",
+        "party": "NPA",
+        "status": "C"
+      },
+      {
+        "id": "P40009458",
+        "name": "ZORC, TONY",
+        "party": "IND",
+        "status": "C"
+      }
+    ]
+  }
+}

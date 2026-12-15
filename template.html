@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CivicTrace · Decision explorer</title>
+<title>CivicTrace · House votes and presidential candidates</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#153832;background:#f6f6ef;font:16px/1.5 system-ui}header{background:#103931;color:white}
 .wrap{width:min(1140px,92%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -20,15 +20,16 @@ details:before{content:'';position:absolute;left:-20px;top:21px;background:#2877
 code,output{overflow-wrap:anywhere;font-size:13px}footer{padding:20px 0 40px;border-top:1px solid #cbd6cc}output{display:block;margin:10px 0}
 @media(max-width:760px){main{grid-template-columns:1fr;gap:20px}aside button{padding:10px;gap:0}summary time{display:block}.box{padding:14px}.bar{grid-template-columns:95px 1fr 36px}}
 </style>
-<header><div class="wrap"><nav><strong><span>◈</span> CivicTrace</strong><div><a href="#house">U.S. House</a><a href="#demo">Fictional demo</a></div></nav>
+<header><div class="wrap"><nav><strong><span>◈</span> CivicTrace</strong><div><a href="#house">House votes</a><a href="#president">Presidential candidates</a></div></nav>
 <h1 id="headline"></h1><p id="intro"></p></div></header>
 <!--HOUSE-->
+<!--PRESIDENT-->
 <main hidden id="demo" class="wrap"><aside><label for="q">Decision register</label><input id="q" type="search" placeholder="Search records or sources"><div id="list"></div></aside>
 <article><div id="view"></div>
 <details><summary>Verify an exported record</summary><p>Choose a JSON file to compare its history with this edition. The file stays on your device.</p><input type="file" id="file" accept=".json"><output id="result"></output></details>
 <details><summary>Draft a citizen amendment</summary><label for="change">Proposed wording and supporting evidence</label><textarea rows="4" id="change"></textarea><button id="save">Download draft</button><p>Private draft only. Nothing is submitted.</p></details>
 </article></main>
-<footer class="wrap">CivicTrace 0.3 · U.S. House data comes from the Clerk. The separate promise demo is fictional. The timeline shows sequence only. A disclosure does not establish influence. Hashes detect changes against this edition and cannot establish truth or authorship.</footer>
+<footer class="wrap">Sources: U.S. House of Representatives and Federal Election Commission · <a href="#demo">Try the fictional demo</a> · <a href="https://github.com/jrgoedmakers/civictrace">About CivicTrace</a></footer>
 <script>
 /*ENGINE*/
 const records=/*DATA*/

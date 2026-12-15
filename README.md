@@ -2,6 +2,12 @@
 
 An offline decision explorer for public accountability. Open [docs/index.html](docs/index.html) in a browser. No installation, accounts, telemetry or network requests. [Open the published explorer](https://jrgoedmakers.github.io/civictrace/).
 
+## Presidential candidates
+
+[Search by name, party and year](https://jrgoedmakers.github.io/civictrace/#president). The 2028 list refreshes daily from the FEC candidate master file for the current reporting cycle. The 2024 list is an archive from the 2024 file. We select the presidential office, matching election year and [FEC status C or F](https://www.fec.gov/campaign-finance-data/candidate-master-file-description/). A listing does not establish current campaigning, nomination, eligibility or ballot access. Party affiliation is self-reported. The site stores only the FEC ID, name, party and status for each candidate. Mailing addresses are discarded.
+
+Run `python3 -B president.py` and `python3 -B test_president.py` to refresh and check the candidate records. If the FEC download fails, the scheduled build keeps the last successful candidate snapshot and its visible check date.
+
 ## U.S. House records
 
 Search by surname or Bioguide ID and select a representative to compare ten recent votes and five historical votes. State and party filters reflect the selected vote. For members absent from that record, the most recent available affiliation in the sample is displayed. “No entry” is separate from “Not Voting”. Yes combines Aye and Yea, and No combines No and Nay. Individual entries preserve the Clerk’s wording.
@@ -16,7 +22,7 @@ The publisher runs a user systemd timer at 07:15 local time with catch-up on log
 
 Every run reads the [Clerk index](https://clerk.house.gov/Votes/MemberVotes) and rechecks the ten latest individual XML records, including revisions. recent.json stores the rolling snapshot and last successful UTC check date. Older daily snapshots are available in Git history. This is a sample, not a complete archive. A new date updates the visible check even when no votes were held. The updater stops on invalid totals, nonstandard ballots, stale index or failed tests. The last published version stays available. A successful push triggers GitHub Pages.
 
-To refresh locally without publishing run `python3 -B update.py`, `python3 -B test_update.py`, then build and test below. The scheduled job publishes only recent.json and docs/index.html.
+To refresh locally without publishing run `python3 -B update.py`, `python3 -B test_update.py`, then build and test below. The scheduled job publishes only presidents.json, recent.json and docs/index.html.
 
 ## Try the separate fictional demo
 

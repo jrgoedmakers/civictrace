@@ -1,0 +1,37 @@
+<style>
+nav div{display:flex;flex-wrap:wrap;gap:8px}nav a{margin:0;text-decoration:none;padding:10px 15px;border:1px solid #76908b;border-radius:22px;font-weight:600}
+nav a[aria-current=page]{background:#dcf6ad;color:#12382d;border-color:#dcf6ad}
+nav a:hover{text-decoration:underline}
+#president{padding:30px 0}
+#president label,#house label{font:600 16px system-ui;letter-spacing:0;text-transform:none}
+#president select{display:block;width:100%;margin-top:10px;font:inherit;color:inherit;background:white;padding:11px;border:1px solid #aebfb7;border-radius:7px}
+#president .tools{display:grid;grid-template-columns:1fr 2fr 1.5fr;gap:16px}
+#president a,footer a{color:#145c4d}
+#candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
+#candidates .box{margin:0;display:grid;align-content:space-between;gap:12px;overflow-wrap:anywhere}
+#candidates b{font-size:20px}
+#candidates a{font-weight:600}
+#president details,#house details{margin:14px 0}
+#president details:before,#house details:before{display:none}
+#president .note{max-width:76ch}
+#house .member{grid-template-columns:1.4fr 1.3fr 1fr;gap:6px}
+#house .tag{font-weight:700;font-size:16px}
+#house .grid>*{min-width:0}
+#choices button b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:760px){#president .tools{grid-template-columns:1fr 1fr}#president .search{grid-column:1/-1;grid-row:1}#house .filters{grid-template-columns:1fr 1fr}#house .filters label:first-child{grid-column:1/-1}#house .member{overflow-wrap:anywhere}#house h2{font-size:26px}nav a{font-size:15px}h1{padding-top:20px}header p{padding-bottom:22px}}
+</style>
+<section hidden id="president" class="wrap">
+<div class="tools">
+<label>Election year<select id="year"><option>2028</option><option>2024</option></select></label>
+<label class="search">Find a candidate<input type="search" id="candidateName" placeholder="Type a first or last name"></label>
+<label>Party<select id="affiliation"></select></label>
+</div>
+<p class="note" id="scope"></p>
+<details><summary>Why is someone missing?</summary>
+<p>We include people the Federal Election Commission (FEC) lists as statutory candidates for president (codes C or F). Some people have filed paperwork but haven’t reached that status. Names may also be missing if the FEC hasn’t updated its file yet.</p>
+<p>The party is the one reported to the FEC. It doesn’t mean the party has chosen that person.</p>
+<a id="fecFile">Download the FEC source file (ZIP)</a> · <a href="https://www.fec.gov/campaign-finance-data/candidate-master-file-description/">See how the FEC defines candidate status</a>
+</details>
+<div class="row"><h3 id="count" aria-live="polite"></h3><span id="asof"></span></div>
+<div id="candidates"></div>
+</section>

@@ -19,20 +19,22 @@
 nav a{color:white;margin-left:12px}
 @media(max-width:760px){#house .grid,#house .filters{grid-template-columns:1fr}#choices{display:flex;overflow:auto;gap:8px}#choices button{min-width:190px;font-size:14px}#house .member{font-size:14px;padding:12px 4px}}
 @media(min-width:761px){#choices{max-height:75vh;overflow:auto}}
+#quickVote{display:none}
+@media(max-width:760px){#quickVote{display:block;max-width:100%}#choices{display:none}#house .grid{gap:4px}#house details{padding:12px}}
 </style>
 <section class="wrap" id="house">
-<div class="grid"><aside><small>Recent House votes</small>
-<p id="checked"></p>
+<div class="grid"><aside><label for="quickVote">Choose a vote</label><select id="quickVote"></select>
+<div id="choices"></div><details><summary>Where do these votes come from?</summary><p id="checked"></p>
 <p>Daily check of the <a href="https://clerk.house.gov/Votes/MemberVotes">House Clerk’s index</a>. Ten recent votes plus five 2025 examples.</p>
-<button id="allData">Download votes ↓</button><div id="choices"></div></aside>
+<button id="allData">Download votes ↓</button></details></aside>
 <div><div id="roll"></div>
 <div class="filters">
-<label>Representative<input type="search" id="surname" placeholder="Surname or Bioguide ID"></label>
+<label>Representative<input type="search" id="surname" placeholder="Type a last name"></label>
 <label>State<select id="state"><option value="">All states</option></select></label>
 <label>Party<select id="party"><option value="">All parties</option><option value="D">Democratic</option><option value="R">Republican</option><option value="I">Independent</option></select></label>
 </div>
 <p id="found" aria-live="polite"></p>
 <div id="profile" hidden class="box" tabindex="-1"></div>
 <div id="people"></div>
-<p>For missing entries, the list uses the latest name, state and party in this sample. “Not Voting” is a recorded category. “No entry” means the member ID is absent from that roll call. Neither indicates a reason or a policy position.</p>
+<p>“Present” means the person answered but didn’t vote yes or no. “Not Voting” means the House listed no vote for that person. “No entry” means their name is missing from this vote. In that case we show their most recent party and state in this list.</p>
 </div></div></section>

@@ -13,13 +13,15 @@ git clone --quiet --local --no-hardlinks . "$stage"
 (
  cd "$stage"
  python3 -B update.py
+ python3 -B president.py || echo "FEC unavailable. Keeping previous candidate data and check date." >&2
+ python3 -B test_president.py
  python3 -B test_update.py
  node build.mjs
  node test.mjs
  node browser-test.mjs
- git add recent.json docs/index.html
+ git add presidents.json recent.json docs/index.html
  if ! git diff --cached --quiet; then
-   git -c user.name='CivicTrace Daily' -c user.email='daily@civictrace.invalid' commit -m "Refresh House votes $(date -u +%F)"
+   git -c user.name='CivicTrace Daily' -c user.email='daily@civictrace.invalid' commit -m "Refresh House and presidential records $(date -u +%F)"
    gitpub push "$repo" HEAD:refs/heads/main
  else
    echo 'No changes to publish'
