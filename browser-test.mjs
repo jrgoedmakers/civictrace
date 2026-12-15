@@ -24,6 +24,24 @@ const {targetId}=await call('Target.createTarget',{url:new URL('docs/index.html'
 const {sessionId}=await call('Target.attachToTarget',{targetId,flatten:true})
 await new Promise(r=>setTimeout(r,500))
 const response=await call('Runtime.evaluate',{awaitPromise:true,returnByValue:true,expression:`(async()=>{
+const insist=(ok,message)=>{if(!ok)throw Error(message)}
+const navigate=async action=>{
+ const changed=new Promise(resolve=>window.addEventListener('hashchange',resolve,{once:true}))
+ action()
+ await changed
+}
+insist(!$('house').hidden && $('demo').hidden && $('people').children.length===437,'default register')
+await navigate(()=>document.querySelector('[data-roll="190"]').click())
+insist($('roll').textContent.includes('Yes 218') && $('roll').textContent.includes('No 214'),'totals')
+$('surname').value='Ocasio Cortez'
+$('state').value='NY'
+$('party').value='D'
+$('surname').oninput()
+insist($('people').children.length===1 && $('people').firstChild.dataset.id==='O000172','search')
+await navigate(()=>$('people').firstChild.click())
+insist($('profile').querySelectorAll('.history').length===5 && $('profile').querySelectorAll('.history a')[2].href==='https://clerk.house.gov/Votes/2025190','history')
+await navigate(()=>location.hash='demo')
+insist($('house').hidden && !$('demo').hidden,'demo')
 const check=async obj=>{
 await $("file").onchange({target:{files:[new File([JSON.stringify(obj)],"demo.json")]}})
 return $("result").textContent

@@ -20,14 +20,15 @@ details:before{content:'';position:absolute;left:-20px;top:21px;background:#2877
 code,output{overflow-wrap:anywhere;font-size:13px}footer{padding:20px 0 40px;border-top:1px solid #cbd6cc}output{display:block;margin:10px 0}
 @media(max-width:760px){main{grid-template-columns:1fr;gap:20px}aside button{padding:10px;gap:0}summary time{display:block}.box{padding:14px}.bar{grid-template-columns:95px 1fr 36px}}
 </style>
-<header><div class="wrap"><nav><strong><span>◈</span> CivicTrace</strong><small>Fictional demo · Lindeveen, NL</small></nav>
-<h1>What happened to the promise?</h1><p>Follow a local decision from the first pledge to the measured result.</p></div></header>
-<main class="wrap"><aside><label for="q">Decision register</label><input id="q" type="search" placeholder="Search records or sources"><div id="list"></div></aside>
+<header><div class="wrap"><nav><strong><span>◈</span> CivicTrace</strong><div><a href="#house">U.S. House</a><a href="#demo">Fictional demo</a></div></nav>
+<h1 id="headline"></h1><p id="intro"></p></div></header>
+<!--HOUSE-->
+<main hidden id="demo" class="wrap"><aside><label for="q">Decision register</label><input id="q" type="search" placeholder="Search records or sources"><div id="list"></div></aside>
 <article><div id="view"></div>
 <details><summary>Verify an exported record</summary><p>Choose a JSON file to compare its history with this edition. The file stays on your device.</p><input type="file" id="file" accept=".json"><output id="result"></output></details>
 <details><summary>Draft a citizen amendment</summary><label for="change">Proposed wording and supporting evidence</label><textarea rows="4" id="change"></textarea><button id="save">Download draft</button><p>Private draft only. Nothing is submitted.</p></details>
 </article></main>
-<footer class="wrap">CivicTrace 0.1 · All actors, documents and numbers are fictional. The timeline shows sequence only. A disclosure does not establish influence. Hashes detect changes against this edition and cannot establish truth or authorship.</footer>
+<footer class="wrap">CivicTrace 0.2 · U.S. House data comes from the Clerk. The separate promise demo is fictional. The timeline shows sequence only. A disclosure does not establish influence. Hashes detect changes against this edition and cannot establish truth or authorship.</footer>
 <script>
 /*ENGINE*/
 const records=/*DATA*/
@@ -69,7 +70,6 @@ function render(){
 $('change').oninput=e=>drafts.set(current.id,e.target.value)
 $('save').onclick=()=>download(current.id+'-draft',{decision:current.id,base:current.head,proposal:$('change').value})
 $('q').oninput=render
-window.onhashchange=()=>{current=records.find(r=>r.id===location.hash.slice(1))||current;render()}
 $('file').onchange=async e=>{
  const file=e.target.files[0]
  if(!file)return
@@ -82,5 +82,5 @@ $('file').onchange=async e=>{
  $('result').textContent=same?ref.id+' matches this edition.':'Record differs from this edition.'
  }catch{$('result').textContent='Unable to verify. Select an unchanged demo export under 1 MB.'}
 }
-render()
+/*APP*/
 </script></html>
