@@ -1,0 +1,23 @@
+[
+ {"id":"CT-001","topic":"Housing","title":"Affordable rental homes","unit":"homes","events":[
+ ["2024-01-12","Promise","Civic Alliance","Manifesto §3","Open 500 affordable rental homes in Lindeveen by December 2025.",500],
+ ["2024-04-04","Proposal","Housing office","Bill 14 §2","Open 500 affordable rental homes by December 2025.",500],
+ ["2024-05-01","Disclosure","Builders association","Hearing 14, item 6","We recommend a smaller first phase due to site availability."],
+ ["2024-05-17","Amendment","Housing committee","Motion 14A","Open 400 affordable rental homes by December 2025.",400],
+ ["2024-06-11","Vote","City council","Minutes 18 §4","Bill 14 as amended passed with 23 in favour and 8 against."],
+ ["2024-07-12","Budget","Treasury","Appropriation 17","€48 million allocated to the rental programme."],
+ ["2025-03-10","Delivery","Housing office","Construction bulletin 6","Work began on the final two sites."],
+ ["2025-12-31","Outcome","Municipal auditor","Completion audit §7","360 affordable rental homes opened by year end.",360]]},
+ {"id":"CT-002","topic":"Mobility","title":"Step-free bus stops","unit":"stops","events":[
+ ["2024-03-01","Promise","Access List","Programme §2","Upgrade 60 bus stops for step-free access by June 2025.",60],
+ ["2024-06-03","Proposal","Transit office","Plan 8","Upgrade 60 bus stops for step-free access by June 2025.",60],
+ ["2024-07-02","Vote","City council","Minutes 22","Plan 8 passed by 30 votes to 1."],
+ ["2024-08-01","Budget","Treasury","Transport fund §5","€900,000 reserved for stop upgrades."],
+ ["2025-06-30","Outcome","Access panel","Inspection 11","63 stops passed the step-free access inspection.",63]]},
+ {"id":"CT-003","topic":"Environment","title":"Trees along school routes","unit":"trees","events":[
+ ["2025-02-11","Promise","Green Streets","Platform §8","Plant 800 trees along school routes by March 2027.",800],
+ ["2025-05-01","Proposal","Parks office","Plan 11","Plant 800 trees along school routes by March 2027.",800],
+ ["2025-06-01","Amendment","Parks committee","Motion 11B","Plant 950 trees along school routes by March 2027.",950],
+ ["2025-06-21","Vote","City council","Minutes 33","Amended plan adopted unanimously."],
+ ["2025-10-10","Delivery","Parks office","Works notice 4","Planting started at the north campus. No final count is available."]]}
+]

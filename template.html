@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivicTrace · Decision explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153832;background:#f6f6ef;font:16px/1.5 system-ui}header{background:#103931;color:white}
+.wrap{width:min(1140px,92%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:21px 0;border-bottom:1px solid #ffffff36}strong{font-size:23px;letter-spacing:-1px}strong span{color:#c4ed89}
+h1,h2{font:normal clamp(34px,5vw,60px)/1.07 Georgia;margin:0}h1{padding:35px 0 12px}h2{font-size:36px;margin:9px 0 20px}
+header p{padding-bottom:34px;margin:0;color:#ccded6}main{display:grid;grid-template-columns:270px 1fr;gap:38px;padding:36px 0}
+small,label{font:bold 12px/1.6 monospace;letter-spacing:1px;text-transform:uppercase}
+button,input,textarea{font:inherit;border:1px solid #bccbc1;background:white;color:inherit;padding:10px 14px;border-radius:7px;max-width:100%}
+button,summary{cursor:pointer}button:hover,button[aria-pressed=true]{background:#e2f5c8;border-color:#487e51}
+aside button,input,textarea{width:100%;margin-top:10px;text-align:left}aside button{display:grid;gap:5px;padding:16px}aside small,time,footer{color:#526962}
+article{min-width:0}.box,details{background:white;border:1px solid #d5dfd6;border-radius:12px;padding:22px;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:120px 1fr 50px;gap:10px;align-items:center;margin:14px 0;font-size:14px}.track{background:#eff1ea;border-radius:4px;overflow:hidden}.track div{height:13px;background:#1f7965}.bar:first-child .track div{background:#9abd63}.bar:last-child .track div{background:#df883a}
+.tag{background:#ffdfb8;padding:4px 11px;color:#593909;border-radius:25px;font-size:13px}
+h3{margin:26px 0 14px}summary{font-weight:650}summary time{font:13px monospace;margin-right:15px}details{margin:0 0 12px 12px;padding:15px 18px;position:relative}
+details:before{content:'';position:absolute;left:-20px;top:21px;background:#287764;width:10px;height:10px;border:3px solid #f6f6ef;border-radius:50%}
+.timeline{border-left:2px solid #cad7cc;padding-left:0}blockquote{margin:16px 0;padding-left:14px;border-left:3px solid #99bd68;font:20px/1.45 Georgia}
+code,output{overflow-wrap:anywhere;font-size:13px}footer{padding:20px 0 40px;border-top:1px solid #cbd6cc}output{display:block;margin:10px 0}
+@media(max-width:760px){main{grid-template-columns:1fr;gap:20px}aside button{padding:10px;gap:0}summary time{display:block}.box{padding:14px}.bar{grid-template-columns:95px 1fr 36px}}
+</style>
+<header><div class="wrap"><nav><strong><span>◈</span> CivicTrace</strong><small>Fictional demo · Lindeveen, NL</small></nav>
+<h1>What happened to the promise?</h1><p>Follow a local decision from the first pledge to the measured result.</p></div></header>
+<main class="wrap"><aside><label for="q">Decision register</label><input id="q" type="search" placeholder="Search records or sources"><div id="list"></div></aside>
+<article><div id="view"></div>
+<details><summary>Verify an exported record</summary><p>Choose a JSON file to compare its history with this edition. The file stays on your device.</p><input type="file" id="file" accept=".json"><output id="result"></output></details>
+<details><summary>Draft a citizen amendment</summary><label for="change">Proposed wording and supporting evidence</label><textarea rows="4" id="change"></textarea><button id="save">Download draft</button><p>Private draft only. Nothing is submitted.</p></details>
+</article></main>
+<footer class="wrap">CivicTrace 0.1 · All actors, documents and numbers are fictional. The timeline shows sequence only. A disclosure does not establish influence. Hashes detect changes against this edition and cannot establish truth or authorship.</footer>
+<script>
+/*ENGINE*/
+const records=/*DATA*/
+const $=id=>document.getElementById(id)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function download(name,data){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ a.download=name+'.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+let current=records.find(r=>r.id===location.hash.slice(1))||records[0]
+const drafts=new Map()
+function render(){
+ const matches=records.filter(r=>[r.id,r.title,r.topic,...r.events.flat()].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()))
+ $('list').innerHTML=matches.map(r=>`<button aria-pressed="${r===current}"><small>${r.id} · ${esc(r.topic)}</small><b>${esc(r.title)}</b>${metrics(r).status}</button>`).join('')||'<p>No records found.</p>'
+ $('list').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{
+  current=matches[i];location.hash=current.id;render()
+ })
+ const r=current,{pledge,target,actual,status}=metrics(r)
+ $('change').value=drafts.get(r.id)||''
+ const max=Math.max(pledge,target,actual??0)
+ const bars=[['Promised',pledge],['Latest target',target],['Reported',actual]].map(([label,v])=>
+ `<div class="bar">${label}<div class="track"><div style="width:${100*(v??0)/max}%"></div></div><b>${v??'—'}</b></div>`).join('')
+ let prior=''
+ $('view').innerHTML=`<div class="row"><small>${r.id} / ${esc(r.topic)}</small><span class="tag">${status}</span></div>
+ <h2>${esc(r.title)}</h2><section class="box">${bars}
+ ${actual===undefined?'No outcome recorded yet.':`<b>${actual} ${esc(r.unit)}</b> · ${Math.round(actual/pledge*100)}% of the promise · ${Math.round(actual/target*100)}% of the latest target`}</section>
+ <div class="row"><h3>Decision history · ${r.events.length}</h3><button id="export">Export JSON ↓</button></div>
+ <section class="timeline">${r.events.map(([date,stage,actor,source,quote],i)=>{
+ const diff=stage==='Amendment'?`<p>Previous text</p><del>${esc(prior)}</del><p>Revised text</p>`:''
+ if(['Proposal','Promise','Amendment'].includes(stage)) prior=quote
+ return `<details ${stage==='Amendment'||i===r.events.length-1?'open':''}><summary><time>${date}</time>${stage} · ${esc(actor)}</summary>
+ ${diff}<blockquote>${esc(quote)}</blockquote><small>Fictional source · ${esc(source)}</small><br><code>SHA-256 ${r.hashes[i].slice(0,16)}…</code></details>`
+ }).join('')}</section>`
+ $('export').onclick=()=>download(r.id,r)
+}
+$('change').oninput=e=>drafts.set(current.id,e.target.value)
+$('save').onclick=()=>download(current.id+'-draft',{decision:current.id,base:current.head,proposal:$('change').value})
+$('q').oninput=render
+window.onhashchange=()=>{current=records.find(r=>r.id===location.hash.slice(1))||current;render()}
+$('file').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ try{
+ if(file.size>1000000)throw Error()
+ const raw=JSON.parse(await file.text()),ref=records.find(r=>r.id===raw.id)
+ if(!ref || raw.events.length!==ref.events.length)throw Error()
+ const sealed=await seal(raw)
+ const same=Object.keys(raw).length===Object.keys(ref).length && sealed.head===ref.head && raw.head===ref.head && JSON.stringify(raw.hashes)===JSON.stringify(ref.hashes)
+ $('result').textContent=same?ref.id+' matches this edition.':'Record differs from this edition.'
+ }catch{$('result').textContent='Unable to verify. Select an unchanged demo export under 1 MB.'}
+}
+render()
+</script></html>
